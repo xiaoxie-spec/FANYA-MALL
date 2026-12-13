@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>品牌实景 · FANYA ATELIER</title>
+<style>
+  :root{
+    --paper:#FCFAF6; --paper-2:#F7F2E9; --paper-3:#F2EBDD; --gold:#A98B5C; --gold-2:#8A7048;
+    --ink:#3D342A; --line:rgba(44,38,33,.11); --muted:#98876F;
+    --serif:"Songti SC","STSong",serif; --sans:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{min-height:100svh;background:radial-gradient(120% 72% at 50% 0%,#FFFDF9 0%,var(--paper-2) 58%,#F2EBDD 100%);color:var(--ink);font-family:var(--sans);overflow-x:hidden}
+  .page{max-width:1080px;margin:0 auto;padding:72px clamp(18px,5vw,48px) 84px}
+  .top{text-align:center;max-width:760px;margin:0 auto}
+  .kicker{display:inline-flex;align-items:center;gap:14px;margin:0 0 22px;font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
+  .kicker::before,.kicker::after{content:"";width:38px;border-top:1px solid rgba(169,139,92,.45)}
+  h1{font-family:var(--serif);font-weight:300;font-size:clamp(29px,3.8vw,46px);line-height:1.5;letter-spacing:.08em;margin:0}
+  .lead{max-width:660px;margin:24px auto 0;font-size:13.5px;line-height:2.25;color:#827563}
+  .char{display:inline-block;opacity:0;filter:blur(8px);transform:translateY(14px);transition:opacity .7s ease,transform .7s var(--ease),filter .7s ease}
+  body.is-ready .char{opacity:1;filter:blur(0);transform:translateY(0)}
+
+  .gallery{display:grid;grid-template-columns:1fr;gap:28px;max-width:880px;margin:54px auto 0}
+  .shot{position:relative;overflow:hidden;border:1px solid var(--line);background:var(--paper);box-shadow:0 24px 56px rgba(82,65,43,.1);opacity:0;filter:blur(6px);transform:translateY(-30px) scale(1.07);transition:opacity 1.15s ease,transform 1.15s var(--ease),filter 1.15s ease}
+  .shot:nth-of-type(2){transition-delay:1.45s}
+  body.is-ready .shot{opacity:1;filter:blur(0);transform:translateY(0) scale(1)}
+  .shot-media{margin:0;background:var(--paper-3);line-height:0}
+  .shot-media img{display:block;width:100%;height:auto;object-fit:contain}
+  .detail-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:24px}
+  .detail{margin:0;border:1px solid var(--line);background:var(--paper);padding:12px;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;overflow:hidden;opacity:0;filter:blur(10px);transform:translateY(18px) scale(.97);transition:opacity .9s ease,transform .9s var(--ease),filter .9s ease}
+  .detail:nth-child(2){transition-delay:.12s}
+  .detail:nth-child(3){transition-delay:.24s}
+  .detail:nth-child(4){transition-delay:.36s}
+  .detail.in{opacity:1;filter:blur(0);transform:translateY(0) scale(1)}
+  .detail img{display:block;max-width:100%;max-height:100%;object-fit:contain;background:var(--paper-3)}
+  .detail-note{margin:18px 0 0;font-size:12px;line-height:2;color:#8C7E6D}
+  .caption{padding:24px 26px 22px}
+  .caption h2{font-family:var(--serif);font-weight:300;font-size:19px;letter-spacing:.12em;margin:0 0 10px;color:#433A30}
+  .caption p{margin:0;font-size:12.5px;line-height:2;color:#8C7E6D}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .tags span{padding:7px 10px;border:1px solid var(--line);background:var(--paper-2);font-size:10.5px;letter-spacing:.12em;color:#85745E}
+
+  .section{max-width:880px;margin:58px auto 0}
+  .panel{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s var(--ease)}
+  .panel.in{opacity:1;transform:translateY(0)}
+  .section-head{text-align:center;margin-bottom:28px}
+  .section-head p{margin:0 0 12px;font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+  .section-head h2{font-family:var(--serif);font-weight:300;font-size:clamp(22px,2.8vw,30px);letter-spacing:.1em;margin:0;color:#433A30}
+  .timeline{position:relative;display:grid;gap:16px;margin:0;padding:0;list-style:none}
+  .timeline::before{content:"";position:absolute;left:17px;top:10px;bottom:10px;width:1px;background:rgba(169,139,92,.28)}
+  .step{position:relative;display:grid;grid-template-columns:36px 1fr;gap:18px;padding:18px 20px;border:1px solid var(--line);background:var(--paper)}
+  .step-num{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid rgba(169,139,92,.35);border-radius:50%;font-family:var(--serif);font-size:13px;color:var(--gold-2)}
+  .step h3{margin:0 0 8px;font-family:var(--serif);font-weight:300;font-size:16px;letter-spacing:.12em;color:#433A30}
+  .step p{margin:0;font-size:12.5px;line-height:2;color:#8C7E6D}
+  .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .service{padding:22px 20px;border:1px solid var(--line);background:var(--paper)}
+  .service h3{margin:0 0 12px;font-family:var(--serif);font-weight:300;font-size:16px;letter-spacing:.12em;color:#433A30}
+  .service p{margin:0;font-size:12px;line-height:2;color:#8C7E6D}
+  .flow{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin-top:26px;padding:18px;border:1px dashed rgba(169,139,92,.35);background:var(--paper)}
+  .flow-chip{padding:8px 12px;border:1px solid var(--line);background:var(--paper-2);font-size:10.5px;letter-spacing:.12em;color:#766650}
+  .flow-arrow{color:var(--gold);font-size:14px}
+
+  .ending{margin-top:58px;padding-top:38px;border-top:1px solid var(--line);text-align:center}
+  .quote{max-width:620px;margin:0 auto;font-family:var(--serif);font-size:clamp(18px,2.4vw,24px);line-height:2;letter-spacing:.08em;color:#433A30}
+  .privacy{max-width:620px;margin:18px auto 0;font-size:12px;line-height:2;color:#8C7E6D}
+  .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:26px}
+  .back{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border:1px solid var(--line);color:#85745E;text-decoration:none;font-size:11px;letter-spacing:.18em;transition:border-color .3s,color .3s}
+  .back:hover{border-color:var(--gold);color:var(--gold)}
+
+  @media(max-width:760px){
+    .service-grid{grid-template-columns:1fr}
+  }
+  @media(max-width:640px){
+    .page{padding:54px 18px 64px}
+    .caption{padding:20px}
+    .kicker::before,.kicker::after{width:20px}
+    .step{grid-template-columns:32px 1fr;gap:14px;padding:16px}
+    .detail-grid{grid-template-columns:1fr}
+  }
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+    .char,.shot,.panel,.detail{opacity:1;filter:none;transform:none}
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="top">
+    <p class="kicker" data-split>Atelier Space · 梵亚思成</p>
+    <h1 data-split>从工厂店到手作空间，让需求落到可追踪订单。</h1>
+    <p class="lead" data-split>梵亚思成结合玉石珠宝选品、珠宝手作 DIY 与线下工厂店体验。课程网站围绕咨询预约、商品展示、规格确认、订单备注和售后跟进设计；营业执照、对公账户、精确地址和客户隐私信息不在页面展示。</p>
+  </header>
+
+  <section class="gallery" aria-label="品牌线下场景">
+    <article class="shot">
+      <figure class="shot-media"><img src="assets/space/factory.jpg" alt="梵亚思成珠宝工厂店外景" loading="eager" decoding="async"></figure>
+      <div class="caption">
+        <h2>工厂店与制作品控</h2>
+        <p>从选款、材质确认到制作与出货复核，订单规格和客户备注在线留痕，减少口头沟通造成的尺寸、材质和交付偏差。</p>
+        <div class="tags"><span>选款确认</span><span>规格留痕</span><span>出货质检</span></div>
+      </div>
+    </article>
+
+    <article class="shot">
+      <figure class="shot-media"><img src="assets/space/diy-studio.jpg" alt="梵亚思成珠宝手作 DIY 门店" loading="eager" decoding="async"></figure>
+      <div class="caption">
+        <h2>手作 DIY 与预约咨询</h2>
+        <p>线下空间支持咨询、体验和定制沟通；网站预约表单记录客户偏好、到店时间和特殊要求，作为后续订单跟进依据。</p>
+        <div class="tags"><span>预约咨询</span><span>手作体验</span><span>需求备注</span></div>
+      </div>
+    </article>
+  </section>
+
+  <section class="section panel" aria-label="线下陈列与细节">
+    <header class="section-head">
+      <p>Display Details</p>
+      <h2>陈列细节与生活氛围</h2>
+    </header>
+    <div class="detail-grid">
+      <figure class="detail">
+        <img src="assets/space/hand-pendants.jpg" alt="两枚吊坠在手中的光泽细节" loading="eager" decoding="async">
+      </figure>
+      <figure class="detail">
+        <img src="assets/space/ring-tree.jpg" alt="戒指与吊坠在店内陈列架上的组合展示" loading="eager" decoding="async">
+      </figure>
+      <figure class="detail">
+        <img src="assets/space/plate-pendants.jpg" alt="瓷盘中的绿色吊坠陈列细节" loading="eager" decoding="async">
+      </figure>
+      <figure class="detail">
+        <img src="assets/space/calligraphy.jpg" alt="书法练习与东方审美氛围" loading="eager" decoding="async">
+      </figure>
+    </div>
+    <p class="detail-note">以下图片用于呈现线下陈列、饰品细节和日常审美氛围；材质、尺寸、价格和售后承诺以订单确认与实物为准，页面不补充未提供的资质、联系方式或销售数据。</p>
+  </section>
+
+  <section class="section panel" aria-label="业务流程">
+    <header class="section-head">
+      <p>Order Journey</p>
+      <h2>从预约到交付，按订单记录推进</h2>
+    </header>
+    <ol class="timeline">
+      <li class="step">
+        <span class="step-num">01</span>
+        <div>
+          <h3>咨询预约</h3>
+          <p>预约表单记录方便时间、心仪系列、佩戴偏好和其他备注；当前为课程演示数据，不展示客户隐私。</p>
+        </div>
+      </li>
+      <li class="step">
+        <span class="step-num">02</span>
+        <div>
+          <h3>选款与规格确认</h3>
+          <p>确认作品、材质、尺寸和数量后，相关规格与备注进入订单记录，作为后续制作和跟进依据。</p>
+        </div>
+      </li>
+      <li class="step">
+        <span class="step-num">03</span>
+        <div>
+          <h3>制作与质检留痕</h3>
+          <p>制作与质检围绕设计、注蜡、倒模、抛光、镶石和出货复核等环节推进；当前网站演示订单记录与状态跟进，不展示未提供的企业排程数据。</p>
+        </div>
+      </li>
+      <li class="step">
+        <span class="step-num">04</span>
+        <div>
+          <h3>订单状态跟进</h3>
+          <p>演示站点支持订单查看、数量与尺寸修改、取消和移除；订单状态、规格和备注保留在订单记录中。</p>
+        </div>
+      </li>
+      <li class="step">
+        <span class="step-num">05</span>
+        <div>
+          <h3>交付与售后跟进</h3>
+          <p>交付和售后围绕订单记录展开；后台生产排程、正式支付接口和更多企业数据为后续扩展方向。</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="section panel" aria-label="网站业务支撑">
+    <div class="service-grid">
+      <article class="service">
+        <h3>预约咨询</h3>
+        <p>记录称呼、联系方式、偏好、意向作品和备注；当前为课程演示数据，页面不展示客户隐私信息。</p>
+      </article>
+      <article class="service">
+        <h3>订单与状态</h3>
+        <p>订单编号、规格、数量、备注、状态以及修改记录可在订单页面查看；库存与金额按演示规则计算。</p>
+      </article>
+      <article class="service">
+        <h3>场景与边界</h3>
+        <p>工厂店和 DIY 空间作为品牌咨询、体验和制作沟通场景；页面不展示证照、对公账户、精确地址、电话微信和客户数据。</p>
+      </article>
+    </div>
+    <div class="flow" aria-label="演示数据链路">
+      <span class="flow-chip">预约表单</span><span class="flow-arrow">→</span>
+      <span class="flow-chip">订单记录</span><span class="flow-arrow">→</span>
+      <span class="flow-chip">订单状态</span><span class="flow-arrow">→</span>
+      <span class="flow-chip">库存与备注</span>
+    </div>
+  </section>
+
+  <section class="section panel ending">
+    <p class="quote">从一次预约到一件作品，网站只记录可追踪的订单与服务信息。</p>
+    <p class="privacy">这里没有补充销量、口碑、价格以外的营销承诺；未提供的企业资质、地址和联系方式也不在页面中虚构。</p>
+    <div class="actions">
+      <a class="back" href="index.html">返回首页预约</a>
+      <a class="back" href="orders.html">查看我的订单</a>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  document.querySelectorAll('[data-split]').forEach(function(el){
+    var text = el.textContent;
+    el.textContent = '';
+    Array.prototype.forEach.call(text, function(ch, i){
+      var span = document.createElement('span');
+      span.className = 'char';
+      span.textContent = ch === ' ' ? '\u00A0' : ch;
+      span.style.transitionDelay = (90 + i * 42) + 'ms';
+      el.appendChild(span);
+    });
+  });
+
+  var revealTargets = document.querySelectorAll('.panel, .detail');
+  function reveal(){ revealTargets.forEach(function(p){ p.classList.add('in'); }); }
+  if ('IntersectionObserver' in window) {
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.05 });
+    revealTargets.forEach(function(p){ observer.observe(p); });
+  } else {
+    reveal();
+  }
+
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){ document.body.classList.add('is-ready'); });
+  });
+})();
+</script>
+</body>
+</html>

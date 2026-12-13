@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>我的订单 · FANYA ATELIER</title>
+<style>
+:root{
+  --paper:#FCFAF6;--paper-2:#F7F2E9;--paper-3:#F2EBDD;--gold:#A98B5C;--gold-2:#8A7048;
+  --ink:#3D342A;--ink-2:#5B5146;--muted:#98876F;--line:#E6DCCB;--line-2:#D9CBB6;
+  --serif:"Songti SC","STSong","Source Han Serif SC","Noto Serif SC","SimSun",serif;
+  --sans:"Helvetica Neue",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100svh;background:linear-gradient(180deg,#FFFDF9 0%,var(--paper-2) 58%,#F2EBDD 100%);color:var(--ink);font-family:var(--sans);line-height:1.75}
+a{color:inherit;text-decoration:none}
+.page{max-width:880px;margin:0 auto;padding:30px 22px 56px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 0 34px;font-size:11px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
+.top a{border-bottom:1px solid transparent;transition:border-color .3s,color .3s}
+.top a:hover{color:var(--gold-2);border-color:var(--gold)}
+.brand{font-family:var(--serif);font-size:15px;letter-spacing:.32em;color:var(--ink)}
+.head{margin:0 0 26px}
+.kicker{display:block;margin:0 0 12px;font-size:10px;letter-spacing:.3em;color:var(--gold-2);text-transform:uppercase}
+h1{margin:0;font-family:var(--serif);font-weight:300;font-size:clamp(28px,4vw,38px);letter-spacing:.12em;color:var(--ink)}
+.lead{max-width:620px;margin:14px 0 0;color:var(--ink-2);font-size:13px;letter-spacing:.04em}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 22px}
+.chip{min-height:38px;padding:8px 15px;border:1px solid var(--line-2);background:rgba(255,253,249,.6);color:var(--ink-2);font-size:11px;letter-spacing:.16em;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.chip.is-on{background:#3A322A;border-color:#3A322A;color:var(--paper)}
+.list{display:grid;gap:16px}
+.order-card{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;padding:22px 22px;border:1px solid var(--line);background:rgba(255,253,249,.78);box-shadow:0 18px 42px -30px rgba(61,52,42,.28);animation:rise .55s var(--ease) both;transition:transform .45s var(--ease),border-color .45s,box-shadow .45s}
+.order-card:hover{transform:translateY(-3px);border-color:rgba(169,139,92,.42);box-shadow:0 22px 48px -28px rgba(61,52,42,.34)}
+.main{min-width:0}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:8px}
+.no{font-family:var(--serif);font-size:15px;letter-spacing:.08em;color:var(--ink)}
+.badge{display:inline-flex;align-items:center;min-height:24px;padding:0 10px;border:1px solid currentColor;font-size:10px;letter-spacing:.16em}
+.badge.paid{color:#6B8A67}
+.badge.awaiting_offline{color:var(--gold-2)}
+.badge.pending{color:#9A7B52}
+.meta{font-size:12px;color:var(--muted);letter-spacing:.04em}
+.items{margin:8px 0 0;color:var(--ink-2);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.side{display:flex;flex-direction:column;align-items:flex-end;gap:10px;min-width:120px}
+.total{font-family:var(--serif);font-size:22px;letter-spacing:.04em}
+.arrow{font-size:18px;color:var(--gold-2)}
+.empty,.notice,.error{margin-top:30px;padding:30px 22px;border:1px dashed var(--line-2);background:rgba(255,253,249,.62);text-align:center;color:var(--muted);font-size:13px}
+.empty h2,.notice h2,.error h2{margin:0 0 10px;font-family:var(--serif);font-weight:300;font-size:20px;letter-spacing:.1em;color:var(--ink)}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);font-size:11.5px;letter-spacing:.18em;transition:background .35s,border-color .35s}
+.btn.ghost{background:transparent;color:var(--ink-2);border-color:var(--line-2)}
+.btn:hover{background:#564A3C;border-color:#564A3C}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@media (max-width:640px){
+  .page{padding:22px 16px 42px}
+  .order-card{grid-template-columns:1fr;gap:12px;padding:18px}
+  .side{flex-direction:row;justify-content:space-between;align-items:center;min-width:0}
+  .top{font-size:10px}
+}
+@media (prefers-reduced-motion:reduce){.order-card{animation:none!important;transition:none}}
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="top">
+    <span class="brand">FANYA ATELIER</span>
+    <a href="index.html">返回首页</a>
+  </div>
+
+  <header class="head">
+    <span class="kicker">My Orders</span>
+    <h1>我的订单</h1>
+    <p class="lead">这里显示当前登录账户的历史预订记录。点击订单卡片可查看商品、规格、数量、交付方式、支付方式和备注要求。</p>
+  </header>
+
+  <div class="filters" role="group" aria-label="订单状态筛选">
+    <button class="chip is-on" type="button" data-filter="all">全部订单</button>
+    <button class="chip" type="button" data-filter="paid">支付成功</button>
+    <button class="chip" type="button" data-filter="pending">待确认 / 待支付</button>
+  </div>
+
+  <section class="list" id="orderList" aria-live="polite"></section>
+  <section class="empty" id="emptyBox" hidden>
+    <h2>暂无历史订单</h2>
+    <p>登录账户后提交的订单会显示在这里。</p>
+    <div class="actions"><a class="btn ghost" href="index.html">返回精品甄选</a></div>
+  </section>
+  <section class="notice" id="authBox" hidden>
+    <h2>请先登录</h2>
+    <p>订单属于登录账户，请返回首页登录后再查看。</p>
+    <div class="actions"><a class="btn" href="index.html">返回首页登录</a></div>
+  </section>
+  <section class="error" id="errorBox" hidden>
+    <h2>订单读取失败</h2>
+    <p id="errorMsg"></p>
+  </section>
+</main>
+
+<script>
+(function(){
+  'use strict';
+  var AUTH_TOKEN_KEY='fanya.auth.v1';
+  var AUTH_USER_KEY='fanya.user.v1';
+  var LOCAL_ORDER_KEY='fanya.orders.v1';
+  var list=document.getElementById('orderList');
+  var emptyBox=document.getElementById('emptyBox');
+  var authBox=document.getElementById('authBox');
+  var errorBox=document.getElementById('errorBox');
+  var errorMsg=document.getElementById('errorMsg');
+  var filters=document.querySelector('.filters');
+  var allOrders=[];
+  var filter='all';
+  var token=localStorage.getItem(AUTH_TOKEN_KEY)||'';
+
+  var STATUS={
+    pending:['待支付','pending'],
+    awaiting_offline:['线下待确认','awaiting_offline'],
+    paid:['支付成功','paid'],
+    cancelled:['已取消','cancelled']
+  };
+
+  function escapeText(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function fmtTime(iso){if(!iso)return '—';var d=new Date(iso);if(isNaN(d.getTime()))return String(iso);return d.toLocaleString('zh-CN',{hour12:false});}
+  function displayNo(orderNo){return /^FY-LOCAL/.test(orderNo||'')?'演示订单':String(orderNo||'—');}
+  function statusInfo(s){return STATUS[s]||['已记录',s];}
+
+  function normalizeLocalItems(o){
+    if(Array.isArray(o.items)){
+      return o.items.map(function(i){
+        return {name:i.name||'',spec:i.spec||'',qty:Number(i.qty)||1,price:Number(i.price)||0,subtotal:Number(i.subtotal)||0};
+      });
+    }
+    var parts=String(o.items||'').split('、').filter(Boolean);
+    var items=parts.map(function(part){
+      var m=part.match(/^(.*?)\s*×\s*(\d+)\s*$/);
+      return {name:m?m[1]:part,spec:'',qty:m?Number(m[2]):(Number(o.count)||1),price:0,subtotal:0};
+    });
+    if(items.length===1){
+      items[0].subtotal=Number(o.total)||0;
+      items[0].price=items[0].qty?Math.round(items[0].subtotal/items[0].qty):0;
+    }
+    return items;
+  }
+
+  function localOrders(){
+    try{
+      var arr=JSON.parse(localStorage.getItem(LOCAL_ORDER_KEY)||'[]');
+      if(!Array.isArray(arr))return [];
+      return arr.map(function(o){
+        if(o.removed)return null;
+        var items=normalizeLocalItems(o);
+        return {
+          no:o.no,createdAt:o.at,
+          status:o.status||((o.pay==='到店支付'||o.delivery==='上海门店自提')?'awaiting_offline':'pending'),
+          payMethod:o.pay,delivery:o.delivery,total:o.total,
+          itemCount:o.count||items.reduce(function(s,i){return s+i.qty;},0),
+          items:items,
+          customer:{name:'',phone:'',addr:'',note:o.note||''}
+        };
+      }).filter(Boolean);
+    }catch(e){return [];}
+  }
+
+  async function loadOrders(){
+    try{
+      var res=await fetch('/api/orders/mine',{headers:{Authorization:'Bearer '+token}});
+      if(!res.ok){
+        var data=await res.json().catch(function(){return{};});
+        if(res.status===401){authBox.hidden=false;list.innerHTML='';emptyBox.hidden=true;throw new Error('UNAUTHORIZED');}
+        return localOrders();
+      }
+      return (await res.json()).items;
+    }catch(err){
+      if(err&&err.message==='UNAUTHORIZED')throw err;
+      if(err instanceof TypeError||/fetch|network|Failed to fetch/i.test(err.message||''))return localOrders();
+      return localOrders();
+    }
+  }
+
+  function itemSummary(items){
+    return (items||[]).map(function(i){return i.name+(i.spec?' · '+i.spec:'')+' × '+i.qty;}).join('、');
+  }
+
+  function render(){
+    var rows=allOrders.filter(function(o){
+      if(filter==='paid')return o.status==='paid';
+      if(filter==='pending')return o.status==='pending'||o.status==='awaiting_offline';
+      return true;
+    });
+    list.innerHTML='';
+    emptyBox.hidden=rows.length>0;
+    rows.forEach(function(o,i){
+      var a=document.createElement('a');
+      a.className='order-card';
+      a.href='order-detail.html?no='+encodeURIComponent(o.no);
+      a.style.animationDelay=(Math.min(i,8)*70)+'ms';
+      var status=statusInfo(o.status);
+      var main=document.createElement('div');
+      main.className='main';
+      main.innerHTML=
+        '<div class="row"><span class="no" title="'+(/^FY-LOCAL/.test(o.no)?'':escapeText(o.no))+'">'+escapeText(displayNo(o.no))+'</span><span class="badge '+status[1]+'">'+escapeText(status[0])+'</span></div>'+
+        '<div class="meta">'+escapeText(fmtTime(o.createdAt))+' · '+escapeText(o.delivery||'—')+' · '+escapeText(o.payMethod||'—')+'</div>'+
+        '<p class="items">'+escapeText(itemSummary(o.items))+'</p>';
+      var side=document.createElement('div');
+      side.className='side';
+      side.innerHTML='<span class="total">¥ '+Number(o.total||0).toLocaleString('zh-CN')+'</span><span class="arrow">查看详情 →</span>';
+      a.appendChild(main);a.appendChild(side);
+      list.appendChild(a);
+    });
+  }
+
+  filters.addEventListener('click',function(e){
+    var btn=e.target.closest('[data-filter]');if(!btn)return;
+    filter=btn.dataset.filter;
+    Array.prototype.forEach.call(filters.querySelectorAll('.chip'),function(c){c.classList.toggle('is-on',c===btn);});
+    render();
+  });
+
+  loadOrders().then(function(items){
+    allOrders=items||[];render();
+  }).catch(function(err){
+    if(err&&err.message==='UNAUTHORIZED')return;
+    errorBox.hidden=false;
+    errorMsg.textContent=err.message||'请确认后端服务已启动，或稍后重试。';
+  });
+})();
+</script>
+</body>
+</html>
